@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Wise Trade — Trade Smarter. Grow Faster.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: #07080f;
+      color: #e4eeff;
+      font-family: 'DM Sans', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* GRID BG */
+    .wt-grid {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background-image:
+        linear-gradient(rgba(99,179,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(99,179,255,0.025) 1px, transparent 1px);
+      background-size: 52px 52px;
+    }
+    .wt-glow {
+      position: fixed; top: -120px; left: 50%; transform: translateX(-50%);
+      width: 700px; height: 500px; pointer-events: none; z-index: 0;
+      background: radial-gradient(ellipse at center, rgba(99,179,255,0.06) 0%, transparent 70%);
+    }
+    .wt-wrap { position: relative; z-index: 1; }
+
+    /* NAV */
+    nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 40px;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(7,8,15,0.92);
+      backdrop-filter: blur(12px);
+    }
+    .logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 28px; letter-spacing: 0.1em; color: #fff;
+      display: flex; align-items: center; gap: 10px; text-decoration: none;
+    }
+    .logo-dot { width: 9px; height: 9px; border-radius: 50%; background: #63b3ff; animation: blink 1.5s ease-in-out infinite; }
+    .nav-links { display: flex; gap: 28px; }
+    .nav-links a { font-size: 13px; color: #667799; text-decoration: none; letter-spacing: 0.04em; transition: color 0.2s; }
+    .nav-links a:hover { color: #e4eeff; }
+    .nav-badge {
+      display: flex; align-items: center; gap: 7px;
+      background: rgba(99,179,255,0.08); border: 1px solid rgba(99,179,255,0.2);
+      border-radius: 999px; padding: 6px 16px;
+      font-size: 11px; color: #63b3ff; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .live-dot { width: 7px; height: 7px; border-radius: 50%; background: #4ade80; animation: blink 1.2s ease-in-out infinite; }
+    @keyframes blink { 0%,100%{opacity:1;} 50%{opacity:0.3;} }
+
+    /* TICKER */
+    .ticker { overflow: hidden; background: rgba(99,179,255,0.04); border-bottom: 1px solid rgba(99,179,255,0.08); padding: 10px 0; }
+    .ticker-track { display: flex; gap: 0; animation: tickscroll 28s linear infinite; width: max-content; white-space: nowrap; }
+    @keyframes tickscroll { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+    .tick { display: inline-flex; align-items: center; gap: 8px; padding: 0 26px; font-size: 12px; color: #6677aa; border-right: 1px solid rgba(255,255,255,0.05); }
+    .tick-sym { font-weight: 500; color: #b0c4ee; }
+    .up { color: #4ade80; } .dn { color: #f87171; }
+
+    /* HERO */
+    .hero { padding: 72px 40px 52px; text-align: center; }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 8px; margin-bottom: 32px;
+      background: rgba(99,179,255,0.07); border: 1px solid rgba(99,179,255,0.2);
+      border-radius: 999px; padding: 8px 22px;
+      font-size: 12px; color: #63b3ff; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .candles { display: flex; align-items: flex-end; gap: 6px; height: 70px; justify-content: center; margin-bottom: 38px; }
+    .c { display: flex; flex-direction: column; align-items: center; }
+    .c-wick { width: 1.5px; background: #334466; }
+    .c-body { width: 12px; border-radius: 2px; }
+    .gc .c-body { background: #4ade80; } .rc .c-body { background: #f87171; }
+
+    h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(64px, 13vw, 120px);
+      line-height: 0.88; letter-spacing: 0.02em; color: #fff; margin-bottom: 10px;
+    }
+    h1 .blue { color: #63b3ff; }
+    h1 .block { display: block; }
+    .tagline { font-size: 17px; font-weight: 300; color: #7788bb; max-width: 480px; margin: 20px auto 40px; line-height: 1.7; }
+
+    .cta-row { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-bottom: 60px; }
+    .btn-main {
+      background: #63b3ff; color: #05080f; border: none; border-radius: 12px;
+      padding: 16px 36px; font-family: 'DM Sans', sans-serif; font-size: 16px; font-weight: 500;
+      cursor: pointer; transition: transform 0.15s, box-shadow 0.15s; text-decoration: none; display: inline-block;
+    }
+    .btn-main:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(99,179,255,0.3); }
+    .btn-ghost {
+      background: transparent; color: #e4eeff;
+      border: 1px solid rgba(255,255,255,0.14); border-radius: 12px;
+      padding: 16px 36px; font-family: 'DM Sans', sans-serif; font-size: 16px; font-weight: 400;
+      cursor: pointer; transition: border-color 0.2s, background 0.2s; text-decoration: none; display: inline-block;
+    }
+    .btn-ghost:hover { border-color: rgba(99,179,255,0.4); background: rgba(99,179,255,0.05); }
+
+    /* STATS */
+    .stats { display: flex; justify-content: center; flex-wrap: wrap; border-top: 1px solid rgba(255,255,255,0.05); border-bottom: 1px solid rgba(255,255,255,0.05); }
+    .stat { flex: 1; min-width: 110px; text-align: center; padding: 24px 20px; border-right: 1px solid rgba(255,255,255,0.05); }
+    .stat:last-child { border-right: none; }
+    .stat-val { font-family: 'Bebas Neue', sans-serif; font-size: 40px; color: #63b3ff; letter-spacing: 0.04em; line-height: 1; }
+    .stat-lbl { font-size: 10px; color: #445577; text-transform: uppercase; letter-spacing: 0.12em; margin-top: 6px; }
+
+    /* SECTIONS */
+    section { padding: 64px 40px; }
+    .sec-tag { font-size: 11px; color: #63b3ff; text-transform: uppercase; letter-spacing: 0.14em; font-weight: 500; margin-bottom: 10px; }
+    h2 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(32px, 6vw, 52px); color: #fff; letter-spacing: 0.02em; margin-bottom: 32px; line-height: 1.05; }
+
+    /* MARKETS */
+    .markets { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+    .mkt {
+      background: rgba(255,255,255,0.025); border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 16px; padding: 26px 20px;
+      transition: border-color 0.2s, background 0.2s, transform 0.18s;
+    }
+    .mkt:hover { border-color: rgba(99,179,255,0.35); background: rgba(99,179,255,0.05); transform: translateY(-4px); }
+    .mkt-icon { font-size: 26px; color: #63b3ff; margin-bottom: 12px; }
+    .mkt-name { font-weight: 500; font-size: 15px; color: #d0dcf8; margin-bottom: 6px; }
+    .mkt-desc { font-size: 13px; color: #556688; line-height: 1.55; }
+    .mkt-tag { display: inline-block; font-size: 10px; background: rgba(99,179,255,0.1); color: #63b3ff; border-radius: 4px; padding: 3px 9px; margin-top: 10px; letter-spacing: 0.06em; }
+
+    /* SIGNALS */
+    .signals { display: flex; flex-direction: column; gap: 10px; }
+    .sig {
+      display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+      background: rgba(255,255,255,0.025); border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 12px; padding: 16px 20px;
+      transition: border-color 0.2s;
+    }
+    .sig:hover { border-color: rgba(99,179,255,0.2); }
+    .dir { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; padding: 5px 12px; border-radius: 6px; min-width: 50px; text-align: center; }
+    .buy { background: rgba(74,222,128,0.1); color: #4ade80; }
+    .sell { background: rgba(248,113,113,0.1); color: #f87171; }
+    .sig-pair { font-weight: 500; font-size: 15px; color: #d0dcf8; min-width: 80px; }
+    .sig-mkt-tag { font-size: 10px; color: #445566; background: rgba(255,255,255,0.04); border-radius: 4px; padding: 2px 7px; }
+    .sig-info { font-size: 12px; color: #556688; flex: 1; }
+    .sig-pips { font-size: 14px; font-weight: 500; margin-left: auto; }
+    .pips-g { color: #4ade80; } .pips-r { color: #f87171; }
+
+    /* STEPS */
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }
+    .step { background: rgba(255,255,255,0.025); border: 1px solid rgba(255,255,255,0.06); border-radius: 16px; padding: 26px 20px; }
+    .step-num { font-family: 'Bebas Neue', sans-serif; font-size: 48px; color: rgba(99,179,255,0.18); line-height: 1; margin-bottom: 10px; }
+    .step-title { font-weight: 500; font-size: 15px; color: #d0dcf8; margin-bottom: 7px; }
+    .step-desc { font-size: 13px; color: #556688; line-height: 1.65; }
+
+    /* TESTIMONIALS */
+    .testis { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    .testi { background: rgba(255,255,255,0.025); border: 1px solid rgba(255,255,255,0.06); border-radius: 16px; padding: 24px 20px; }
+    .stars { color: #fbbf24; font-size: 13px; letter-spacing: 2px; margin-bottom: 12px; }
+    .quote { font-size: 13px; color: #7788bb; line-height: 1.7; font-style: italic; margin-bottom: 16px; }
+    .author { font-size: 14px; font-weight: 500; color: #c0d0ee; }
+    .author-loc { font-size: 11px; color: #334455; margin-top: 3px; }
+
+    /* SOCIAL LINKS */
+    .socials { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 36px; justify-content: center; }
+    .soc-btn {
+      display: flex; align-items: center; gap: 9px;
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px; padding: 12px 22px; text-decoration: none; color: #c0d0ee;
+      font-size: 14px; font-weight: 400; transition: border-color 0.2s, background 0.2s;
+    }
+    .soc-btn:hover { border-color: rgba(99,179,255,0.35); background: rgba(99,179,255,0.07); color: #e4eeff; }
+    .soc-btn i { font-size: 18px; color: #63b3ff; }
+    .soc-tg:hover { border-color: rgba(41,182,246,0.4); }
+    .soc-fb:hover { border-color: rgba(99,179,255,0.4); }
+
+    /* JOIN */
+    .join-wrap { padding: 0 40px 64px; }
+    .join {
+      background: linear-gradient(135deg, rgba(99,179,255,0.08) 0%, rgba(99,179,255,0.02) 100%);
+      border: 1px solid rgba(99,179,255,0.18);
+      border-radius: 24px; padding: 60px 40px; text-align: center; position: relative; overflow: hidden;
+    }
+    .join-glow { position: absolute; top: -80px; left: 50%; transform: translateX(-50%); width: 500px; height: 280px; background: radial-gradient(ellipse, rgba(99,179,255,0.07) 0%, transparent 70%); pointer-events: none; }
+    .join h2 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(36px, 7vw, 64px); color: #fff; letter-spacing: 0.02em; margin-bottom: 14px; line-height: 1; }
+    .join h2 span { color: #63b3ff; }
+    .join-sub { font-size: 16px; color: #7788bb; margin-bottom: 36px; max-width: 400px; margin-left: auto; margin-right: auto; line-height: 1.65; }
+    .input-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 20px; }
+    input[type=text], input[type=email] {
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px; padding: 15px 20px; font-family: 'DM Sans', sans-serif;
+      font-size: 14px; color: #e4eeff; width: 220px; max-width: 100%; outline: none;
+      transition: border-color 0.2s;
+    }
+    input:focus { border-color: rgba(99,179,255,0.45); }
+    input::placeholder { color: #334455; }
+    .join-note { font-size: 12px; color: #2a3a55; }
+
+    /* DIVIDER */
+    .divider { height: 1px; background: rgba(255,255,255,0.05); margin: 0 40px; }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid rgba(255,255,255,0.05); padding: 26px 40px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+    }
+    .footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 24px; color: #63b3ff; letter-spacing: 0.1em; }
+    .footer-note { font-size: 11px; color: #2a3855; max-width: 400px; text-align: right; }
+
+    /* MOBILE */
+    @media(max-width: 600px) {
+      nav { padding: 14px 20px; }
+      .nav-links { display: none; }
+      .hero { padding: 48px 20px 36px; }
+      section { padding: 44px 20px; }
+      .join-wrap { padding: 0 20px 44px; }
+      .join { padding: 40px 24px; }
+      .divider { margin: 0 20px; }
+      footer { padding: 20px; flex-direction: column; align-items: flex-start; }
+      .footer-note { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wt-grid"></div>
+  <div class="wt-glow"></div>
+  <div class="wt-wrap">
+
+    <!-- NAV -->
+    <nav>
+      <a class="logo" href="#"><div class="logo-dot"></div>WISE TRADE</a>
+      <div class="nav-links">
+        <a href="#markets">Markets</a>
+        <a href="#signals">Signals</a>
+        <a href="#how">How It Works</a>
+        <a href="#community">Community</a>
+      </div>
+      <div class="nav-badge"><div class="live-dot"></div>Trading Room: Open</div>
+    </nav>
+
+    <!-- TICKER -->
+    <div class="ticker" aria-label="Live market prices">
+      <div class="ticker-track" id="ticker"></div>
+    </div>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-tag"><i class="ti ti-flame" aria-hidden="true"></i> Join 4,000+ traders trading smarter</div>
+      <div class="candles" id="candles" aria-hidden="true"></div>
+      <h1>
+        <span class="block">TRADE</span>
+        <span class="block blue">WISER.</span>
+        <span class="block">GROW FASTER.</span>
+      </h1>
+      <p class="tagline">Wise Trade gives you live signals, expert analysis, and a powerful community — across Forex, Stocks, Crypto & more. All markets. All levels. One place.</p>
+      <div class="cta-row">
+        <a class="btn-main" href="#join">Join Wise Trade — It's Free →</a>
+        <a class="btn-ghost" href="#signals">See Today's Signals</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="stat-val" id="sv1">0</div><div class="stat-lbl">Members</div></div>
+        <div class="stat"><div class="stat-val" id="sv2">0</div><div class="stat-lbl">Signals / Month</div></div>
+        <div class="stat"><div class="stat-val" id="sv3">0%</div><div class="stat-lbl">Win Rate</div></div>
+        <div class="stat"><div class="stat-val" id="sv4">0K</div><div class="stat-lbl">Pips Gained</div></div>
+        <div class="stat"><div class="stat-val" id="sv5">4</div><div class="stat-lbl">Markets</div></div>
+      </div>
+    </section>
+
+    <!-- MARKETS -->
+    <section id="markets">
+      <div class="sec-tag">All Markets</div>
+      <h2>We Trade Everything.<br>You Profit from All of It.</h2>
+      <div class="markets">
+        <div class="mkt"><div class="mkt-icon"><i class="ti ti-currency-dollar" aria-hidden="true"></i></div><div class="mkt-name">Forex</div><div class="mkt-desc">EUR/USD, GBP/JPY, XAU/USD and 30+ pairs with precise entries daily.</div><div class="mkt-tag">24/5 Live</div></div>
+        <div class="mkt"><div class="mkt-icon"><i class="ti ti-chart-line" aria-hidden="true"></i></div><div class="mkt-name">Stocks</div><div class="mkt-desc">US and global equities — long-term holds and high-probability swing trades.</div><div class="mkt-tag">Daily Picks</div></div>
+        <div class="mkt"><div class="mkt-icon"><i class="ti ti-currency-bitcoin" aria-hidden="true"></i></div><div class="mkt-name">Crypto</div><div class="mkt-desc">BTC, ETH, and top altcoins — spot and futures signals around the clock.</div><div class="mkt-tag">24/7 Active</div></div>
+        <div class="mkt"><div class="mkt-icon"><i class="ti ti-building-bank" aria-hidden="true"></i></div><div class="mkt-name">Indices</div><div class="mkt-desc">NAS100, S&P500, FTSE and all major global indices tracked and traded.</div><div class="mkt-tag">High Volume</div></div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- SIGNALS -->
+    <section id="signals">
+      <div class="sec-tag">Live Signals</div>
+      <h2>Today's Trade Calls<br>from Wise Trade</h2>
+      <div class="signals" id="sigs"></div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- HOW IT WORKS -->
+    <section id="how">
+      <div class="sec-tag">How It Works</div>
+      <h2>Simple. Powerful.<br>Built for Everyone.</h2>
+      <div class="steps">
+        <div class="step"><div class="step-num">01</div><div class="step-title">Join Free</div><div class="step-desc">Sign up in seconds. No experience needed — beginners are very welcome.</div></div>
+        <div class="step"><div class="step-num">02</div><div class="step-title">Get Signals</div><div class="step-desc">Receive real-time buy/sell alerts across all markets straight to your phone or Telegram.</div></div>
+        <div class="step"><div class="step-num">03</div><div class="step-title">Learn Live</div><div class="step-desc">Watch our traders work live. Understand the why behind every setup and entry.</div></div>
+        <div class="step"><div class="step-num">04</div><div class="step-title">Grow Together</div><div class="step-desc">Share results, ask questions, and level up with thousands of traders in our community.</div></div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- TESTIMONIALS -->
+    <section id="community">
+      <div class="sec-tag">Community Wins</div>
+      <h2>Real People.<br>Real Profits.</h2>
+      <div class="testis">
+        <div class="testi"><div class="stars">★★★★★</div><div class="quote">"Wise Trade changed my life. Went from losing every trade to being consistent — all within a month."</div><div class="author">Jerome A.</div><div class="author-loc">Manila · Forex Trader</div></div>
+        <div class="testi"><div class="stars">★★★★★</div><div class="quote">"The signals are accurate and the community is so active. You never feel like you're trading alone."</div><div class="author">Maria T.</div><div class="author-loc">Quezon City · Crypto Trader</div></div>
+        <div class="testi"><div class="stars">★★★★★</div><div class="quote">"Best investment I made — not in the market, but in joining Wise Trade. My mindset completely shifted."</div><div class="author">Kevin D.</div><div class="author-loc">Cebu · Stocks & Indices</div></div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- JOIN / CTA -->
+    <div class="join-wrap" id="join">
+      <div class="join">
+        <div class="join-glow"></div>
+        <h2>Join Wise Trade Today.<br><span>Start Trading Smarter.</span></h2>
+        <p class="join-sub">Be part of a growing community of traders who make smarter decisions every single day. Free to join. Easy to start.</p>
+
+        <!-- SOCIAL LINKS -->
+        <div class="socials">
+          <a class="soc-btn soc-tg" href="https://t.me/wisetrade" target="_blank" rel="noopener">
+            <i class="ti ti-brand-telegram" aria-hidden="true"></i> Join our Telegram
+          </a>
+          <a class="soc-btn soc-fb" href="https://www.facebook.com/vi.n.ce.34773" target="_blank" rel="noopener">
+            <i class="ti ti-brand-facebook" aria-hidden="true"></i> Facebook Group
+          </a>
+        </div>
+
+        <div class="input-row">
+          <input type="text" id="nameIn" placeholder="Your name" autocomplete="name" />
+          <input type="email" id="emailIn" placeholder="Your email address" autocomplete="email" />
+          <button class="btn-main" onclick="handleJoin()">Get Access Free →</button>
+        </div>
+        <p class="join-note">No spam. No hidden fees. Cancel anytime. 100% free to start.</p>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-logo">WISE TRADE</div>
+      <div class="footer-note">© 2026 Wise Trade · All rights reserved. Trading involves substantial risk of loss. Past performance does not guarantee future results. Trade responsibly.</div>
+    </footer>
+
+  </div><!-- end wt-wrap -->
+
+  <script>
+    // TICKER
+    const tickers = [
+      ["EUR/USD","1.0852","+0.18%",true],["GBP/JPY","196.40","-0.22%",false],
+      ["XAU/USD","2,318","+0.64%",true],["BTC/USD","68,420","-0.42%",false],
+      ["NAS100","19,872","+0.91%",true],["ETH/USD","3,512","-0.19%",false],
+      ["S&P500","5,241","+0.55%",true],["OIL/USD","79.15","+1.04%",true],
+      ["GBP/USD","1.2741","+0.31%",true],["USD/JPY","155.82","-0.17%",false],
+      ["AAPL","$188.20","+0.77%",true],["ADA/USD","0.4821","+2.11%",true],
+    ];
+    const tr = document.getElementById('ticker');
+    const row = tickers.map(([s,p,c,u])=>`<span class="tick"><span class="tick-sym">${s}</span><span>${p}</span><span class="${u?'up':'dn'}">${u?'▲':'▼'} ${c}</span></span>`).join('');
+    tr.innerHTML = row + row;
+
+    // CANDLES
+    const cd = [
+      {h:10,b:16,t:8,g:false},{h:8,b:20,t:6,g:true},{h:12,b:26,t:7,g:true},
+      {h:9,b:18,t:5,g:false},{h:10,b:30,t:8,g:true},{h:7,b:24,t:6,g:true},
+      {h:11,b:36,t:8,g:true},{h:9,b:28,t:7,g:false},{h:10,b:42,t:9,g:true},
+      {h:8,b:34,t:6,g:true},{h:12,b:48,t:9,g:true},{h:10,b:54,t:8,g:true},
+      {h:9,b:46,t:7,g:false},{h:11,b:60,t:10,g:true},
+    ];
+    const cr = document.getElementById('candles');
+    cd.forEach(c=>{
+      const d = document.createElement('div');
+      d.className=`c ${c.g?'gc':'rc'}`;
+      d.innerHTML=`<div class="c-wick" style="height:${c.t}px"></div><div class="c-body" style="height:${c.b}px"></div><div class="c-wick" style="height:${c.h}px"></div>`;
+      cr.appendChild(d);
+    });
+
+    // SIGNALS
+    const sigs = [
+      {pair:"EUR/USD",mkt:"FOREX",dir:"BUY",entry:"1.0845",sl:"1.0810",tp:"1.0920",pips:"+75",win:true},
+      {pair:"XAU/USD",mkt:"FOREX",dir:"BUY",entry:"2,318.50",sl:"2,295.00",tp:"2,380.00",pips:"+615",win:true},
+      {pair:"BTC/USD",mkt:"CRYPTO",dir:"SELL",entry:"68,840",sl:"69,500",tp:"66,200",pips:"+260",win:true},
+      {pair:"NAS100",mkt:"INDICES",dir:"BUY",entry:"19,840",sl:"19,650",tp:"20,200",pips:"+360",win:true},
+      {pair:"GBP/JPY",mkt:"FOREX",dir:"SELL",entry:"196.40",sl:"196.90",tp:"194.80",pips:"+160",win:true},
+      {pair:"AAPL",mkt:"STOCKS",dir:"BUY",entry:"$188.20",sl:"$183.00",tp:"$198.00",pips:"+$9.8",win:true},
+    ];
+    const sl = document.getElementById('sigs');
+    sigs.forEach(s=>{
+      const d = document.createElement('div');
+      d.className='sig';
+      d.innerHTML=`
+        <span class="dir ${s.dir==='BUY'?'buy':'sell'}">${s.dir}</span>
+        <span class="sig-pair">${s.pair} <span class="sig-mkt-tag">${s.mkt}</span></span>
+        <span class="sig-info">Entry: ${s.entry} &nbsp;|&nbsp; SL: ${s.sl} &nbsp;|&nbsp; TP: ${s.tp}</span>
+        <span class="sig-pips ${s.win?'pips-g':'pips-r'}">${s.pips} pips</span>`;
+      sl.appendChild(d);
+    });
+
+    // COUNT-UP STATS
+    function animCount(id, target, suffix, dur) {
+      const el = document.getElementById(id);
+      const start = performance.now();
+      const run = now => {
+        const p = Math.min((now-start)/dur,1);
+        const ease = 1-Math.pow(1-p,3);
+        el.textContent = Math.round(ease*target).toLocaleString() + suffix;
+        if(p<1) requestAnimationFrame(run);
+      };
+      requestAnimationFrame(run);
+    }
+    const io = new IntersectionObserver(entries=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){
+          animCount('sv1',4200,'',1800);
+          animCount('sv2',310,'',1500);
+          animCount('sv3',84,'%',1600);
+          animCount('sv4',22,'K',2000);
+          io.disconnect();
+        }
+      });
+    },{threshold:0.3});
+    io.observe(document.querySelector('.stats'));
+
+    // JOIN FORM
+    function handleJoin() {
+      const name = document.getElementById('nameIn').value.trim();
+      const email = document.getElementById('emailIn').value.trim();
+      const nameEl = document.getElementById('nameIn');
+      const emailEl = document.getElementById('emailIn');
+      nameEl.style.borderColor=''; emailEl.style.borderColor='';
+      if(!name){ nameEl.style.borderColor='rgba(248,113,113,0.5)'; nameEl.focus(); return; }
+      if(!email||!email.includes('@')){ emailEl.style.borderColor='rgba(248,113,113,0.5)'; emailEl.focus(); return; }
+      const btn = document.querySelector('.join .btn-main');
+      btn.textContent = '✓ Welcome to Wise Trade!';
+      btn.style.background = '#4ade80';
+      btn.disabled = true;
+    }
+  </script>
+</body>
+</html>
